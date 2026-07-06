@@ -1,0 +1,27 @@
+<section class="products-page">
+	<h1>Products</h1>
+
+	<div class="actions">
+		<input
+			type="text"
+			placeholder="Search by product name"
+			[value]="searchName()"
+			(input)="onNameInput($event)"
+		/>
+		<button type="button" (click)="findByName()">Get By Name</button>
+		<button type="button" (click)="loadAllProducts()">Get All</button>
+		<button type="button" (click)="reset()">Reset</button>
+	</div>
+
+	<p class="count">Total: {{ visibleProducts().length }}</p>
+
+	<ul class="products-list">
+		@for (product of visibleProducts(); track product.id) {
+			<li>
+				<strong>{{ product.name }}</strong>
+				<span>{{ product.category }}</span>
+				<span>{{ product.price | currencyFormat }}</span>
+			</li>
+		}
+	</ul>
+</section>
